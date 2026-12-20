@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CV Landing Page Sopia Ariska, mahasiswa S1 Sistem Informasi UINSU dan calon Junior Web Developer.">
+  <title>Sopia Ariska | Junior Web Developer</title>
+
+  <!-- Font modern Plus Jakarta Sans (dengan fallback font sistem jika offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =============================================
+       1. VARIABEL WARNA & TEMA (LIGHT / DARK MODE)
+       ============================================= */
+    :root {
+      --bg: #f4f7fc;
+      --surface: #ffffff;
+      --surface-alt: #eaf1fb;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #e6effd;
+      --primary-ring: rgba(29, 78, 216, 0.2);
+      --border: #d8e3f2;
+      --status-bg: #eff6ff;
+      --status-text: #1e40af;
+      --status-border: #bfdbfe;
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 16px 40px rgba(29, 78, 216, 0.09);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --nav-height: 72px;
+    }
+
+    body.dark {
+      --bg: #0b1220;
+      --surface: #131e33;
+      --surface-alt: #182640;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #60a5fa;
+      --primary-hover: #93c5fd;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --primary-ring: rgba(96, 165, 250, 0.25);
+      --border: #243450;
+      --status-bg: rgba(59, 130, 246, 0.14);
+      --status-text: #93c5fd;
+      --status-border: rgba(96, 165, 250, 0.35);
+      --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 20px 45px rgba(0, 0, 0, 0.38);
+    }
+
+    /* =============================================
+       2. RESET & BASE STYLES
+       ============================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--primary-ring);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: min(1100px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* Agar judul section tidak tertutup header sticky saat di-klik */
+    section,
+    #home {
+      scroll-margin-top: calc(var(--nav-height) + 12px);
+    }
+
+    /* =============================================
+       3. HEADER & NAVIGASI
+       ============================================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .navbar {
+      min-height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      box-shadow: 0 6px 14px rgba(29, 78, 216, 0.28);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* =============================================
+       4. TOMBOL UMUM (BUTTONS)
+       ============================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(29, 78, 216, 0.24);
+    }
+
+    body.dark .btn-primary {
+      color: #0b1220;
+      box-shadow: 0 10px 24px rgba(96, 165, 250, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* =============================================
+       5. BAGIAN 1: HERO (SPLIT + FOTO)
+       ============================================= */
+    .hero {
+      padding: 68px 0 76px;
+      background:
+        radial-gradient(circle at 88% 22%, rgba(59, 130, 246, 0.12), transparent 36%),
+        radial-gradient(circle at 12% 78%, rgba(29, 78, 216, 0.08), transparent 38%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .hero-greeting {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5.2vw, 3.85rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      color: var(--text);
+    }
+
+    .hero-role {
+      margin-top: 12px;
+      font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.015em;
+    }
+
+    .hero-tagline {
+      margin-top: 18px;
+      max-width: 540px;
+      font-size: 1.04rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    /* Frame Foto Split Hero */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+    }
+
+    .photo-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    /* Ornamen kotak biru halus di belakang foto */
+    .photo-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: 14px -14px -14px 14px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(29, 78, 216, 0.22), rgba(59, 130, 246, 0.08));
+      border: 1px solid var(--border);
+      z-index: 0;
+    }
+
+    .photo-frame {
+      position: relative;
+      z-index: 1;
+      aspect-ratio: 4 / 5;
+      width: 100%;
+      border-radius: 26px;
+      overflow: hidden;
+      background: linear-gradient(160deg, #1d4ed8 0%, #2563eb 52%, #60a5fa 100%);
+      border: 4px solid var(--surface);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    /* Gaya otomatis saat kamu nanti mengganti placeholder dengan tag <img> */
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .photo-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      color: #ffffff;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .photo-placeholder svg {
+      width: 132px;
+      height: 132px;
+      opacity: 0.92;
+      margin-bottom: 14px;
+    }
+
+    .placeholder-name {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .placeholder-note {
+      margin-top: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    /* =============================================
+       6. GAYA UMUM SETIAP SECTION
+       ============================================= */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+    }
+
+    .section-label {
+      display: inline-block;
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    .section-header p {
+      margin-top: 8px;
+      color: var(--muted);
+      max-width: 600px;
+      font-size: 0.98rem;
+    }
+
+    /* =============================================
+       7. BAGIAN 2: ABOUT
+       ============================================= */
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 34px 36px;
+      box-shadow: var(--shadow-sm);
+      border-left: 5px solid var(--primary);
+    }
+
+    .about-card p {
+      font-size: 1.08rem;
+      color: var(--text);
+      line-height: 1.85;
+      max-width: 78ch;
+    }
+
+    .about-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .highlight-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .highlight-item span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .highlight-item strong {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* =============================================
+       8. BAGIAN 3: SKILLS (GRID 3 ATAS + 2 BAWAH)
+       ============================================= */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      grid-column: span 2;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* 2 kategori terakhir dibuat lebih lebar agar susunan 5 kartu simetris */
+    .skill-card:nth-child(4),
+    .skill-card:nth-child(5) {
+      grid-column: span 3;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .skill-card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .skill-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .skill-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .skill-card h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+
+    .tag:hover {
+      border-color: var(--primary);
+    }
+
+    /* =============================================
+       9. BAGIAN 4: PROJECTS
+       ============================================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .project-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+    }
+
+    .project-icon svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    .project-category {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-alt);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .project-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .project-card p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.7;
+      flex: 1;
+      margin-bottom: 22px;
+    }
+
+    .project-footer {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--status-bg);
+      color: var(--status-text);
+      border: 1px solid var(--status-border);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    /* =============================================
+       10. BAGIAN 5: CONTACT
+       ============================================= */
+    .contact-card {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 44px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      box-shadow: 0 20px 44px rgba(29, 78, 216, 0.24);
+    }
+
+    body.dark .contact-card {
+      background: linear-gradient(135deg, #172a54 0%, #1d4ed8 100%);
+      border: 1px solid rgba(147, 197, 253, 0.25);
+    }
+
+    .contact-info h2 {
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+
+    .contact-info p {
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 520px;
+      font-size: 0.98rem;
+    }
+
+    .contact-email-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #ffffff;
+      word-break: break-all;
+    }
+
+    .contact-email-text svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .btn-contact {
+      background: #ffffff;
+      color: #1d4ed8;
+      padding: 14px 24px;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-contact:hover {
+      background: #eff6ff;
+      transform: translateY(-2px);
+    }
+
+    /* =============================================
+       11. FOOTER & TOMBOL BACK TO TOP
+       ============================================= */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    #backToTop {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: var(--primary);
+      color: #ffffff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+      z-index: 90;
+    }
+
+    body.dark #backToTop {
+      color: #0b1220;
+    }
+
+    #backToTop.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    #backToTop:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    #backToTop svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* =============================================
+       12. RESPONSIF (TABLET & HP)
+       ============================================= */
+    @media (max-width: 920px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+
+      .hero-content {
+        text-align: center;
+      }
+
+      .hero-tagline {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .photo-wrapper {
+        max-width: 290px;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .skill-card,
+      .skill-card:nth-child(4),
+      .skill-card:nth-child(5) {
+        grid-column: span 1;
+      }
+
+      .skill-card:nth-child(5) {
+        grid-column: span 2;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 34px 28px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 28px, 1100px);
+      }
+
+      .navbar {
+        flex-wrap: wrap;
+        padding: 12px 0;
+        gap: 10px;
+      }
+
+      .nav-actions {
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+        border-top: 1px solid var(--border);
+        padding-top: 10px;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+
+      .nav-links a {
+        font-size: 0.86rem;
+      }
+
+      .theme-label {
+        display: none;
+      }
+
+      .theme-toggle {
+        padding: 7px 10px;
+      }
+
+      .hero {
+        padding: 44px 0 56px;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+
+      .about-card {
+        padding: 24px 20px;
+      }
+
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skill-card:nth-child(5) {
+        grid-column: span 1;
+      }
+
+      .photo-wrapper::before {
+        inset: 10px -10px -10px 10px;
+      }
+
+      .contact-card {
+        padding: 28px 22px;
+      }
+
+      .btn-contact {
+        width: 100%;
+      }
+
+      #backToTop {
+        right: 16px;
+        bottom: 16px;
+        width: 44px;
+        height: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER & NAVIGASI ================= -->
+  <header>
+    <div class="container navbar">
+      <a class="brand" href="#home" aria-label="Kembali ke beranda Sopia Ariska">
+        <span class="brand-mark">SA</span>
+        <span>Sopia Ariska</span>
+      </a>
+
+      <nav class="nav-actions" aria-label="Navigasi utama">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <!-- Interaksi JS 1: Tombol Dark Mode -->
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false">
+          <span id="themeIcon" aria-hidden="true"></span>
+          <span class="theme-label" id="themeLabel">Gelap</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= 1. HERO (SPLIT + FOTO) ================= -->
+    <div class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            S1 Sistem Informasi · UINSU
+          </span>
+
+          <p class="hero-greeting">Halo, perkenalkan saya</p>
+          <h1>Sopia Ariska</h1>
+          <p class="hero-role">Junior Web Developer</p>
+          <p class="hero-tagline">
+            Mahasiswa Sistem Informasi yang tertarik pada pengembangan web dan pembuatan aplikasi.
+          </p>
+
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#projects">
+              Lihat Project
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14"></path>
+                <path d="m19 12-7 7-7-7"></path>
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="#contact">Hubungi Saya</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="photo-wrapper">
+            <div class="photo-frame">
+              <img src="foto-sopia.jpeg" alt="Foto Profil Sopia Ariska">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 2. ABOUT ================= -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Tentang Saya</span>
+          <h2>Profil Singkat</h2>
+        </div>
+
+        <div class="about-card">
+          <p>
+            Saya Sopia Ariska, mahasiswa S1 Sistem Informasi di Universitas Islam Negeri Sumatera Utara.
+            Saya memiliki minat dalam bidang pengembangan web dan terus mengembangkan kemampuan pemrograman,
+            analisis, serta pemecahan masalah.
+          </p>
+
+          <div class="about-highlights">
+            <div class="highlight-item">
+              <span>Pendidikan</span>
+              <strong>S1 Sistem Informasi</strong>
+            </div>
+            <div class="highlight-item">
+              <span>Universitas</span>
+              <strong>UIN Sumatera Utara (UINSU)</strong>
+            </div>
+            <div class="highlight-item">
+              <span>Fokus Karir</span>
+              <strong>Junior Web Developer</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. SKILLS ================= -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Keahlian</span>
+          <h2>Teknologi &amp; Kemampuan</h2>
+          <p>Kumpulan keahlian teknis dan non-teknis yang saya pelajari dan kembangkan dalam pembuatan web serta perkuliahan.</p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Front-End -->
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <path d="M3 9h18"></path>
+                  <path d="M8 14h2"></path>
+                  <path d="M13 14h3"></path>
+                </svg>
+              </div>
+              <h3>Front-End</h3>
+            </div>
+            <div class="tag-list">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Bootstrap</span>
+            </div>
+          </article>
+
+          <!-- Back-End -->
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <h3>Back-End</h3>
+            </div>
+            <div class="tag-list">
+              <span class="tag">PHP</span>
+              <span class="tag">Laravel</span>
+            </div>
+          </article>
+
+          <!-- Database -->
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+                  <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path>
+                  <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"></path>
+                </svg>
+              </div>
+              <h3>Database</h3>
+            </div>
+            <div class="tag-list">
+              <span class="tag">MySQL / Database</span>
+            </div>
+          </article>
+
+          <!-- Tools -->
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                </svg>
+              </div>
+              <h3>Tools</h3>
+            </div>
+            <div class="tag-list">
+              <span class="tag">Git dan GitHub</span>
+              <span class="tag">Microsoft Word</span>
+              <span class="tag">Microsoft Excel</span>
+            </div>
+          </article>
+
+          <!-- Soft Skills -->
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <h3>Soft Skills</h3>
+            </div>
+            <div class="tag-list">
+              <span class="tag">Komunikasi dan kerja sama tim</span>
+              <span class="tag">Analisis dan pemecahan masalah</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. PROJECTS ================= -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Portfolio</span>
+          <h2>Daftar Project</h2>
+          <p>Beberapa project sistem informasi dan web yang menjadi bagian dari proses belajar dan pengembangan aplikasi saya.</p>
+        </div>
+
+        <!-- Kartu project akan dirender oleh JavaScript melalui fungsi renderCard -->
+        <div class="projects-grid" id="projectList"></div>
+      </div>
+    </section>
+
+    <!-- ================= 5. CONTACT ================= -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-info">
+            <h2>Mari Berdiskusi &amp; Terhubung</h2>
+            <p>
+              Tertarik berdiskusi mengenai peluang Junior Web Developer, magang, atau kolaborasi pengembangan web?
+              Jangan ragu untuk menghubungi saya melalui email.
+            </p>
+            <div class="contact-email-text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>sopiaariska03@gmail.com</span>
+            </div>
+          </div>
+
+          <a class="btn btn-contact" href="mailto:sopiaariska03@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 2 11 13"></path>
+              <path d="M22 2 15 22l-4-9-9-4Z"></path>
+            </svg>
+            Kirim Email
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="container">
+      &copy; <span id="year"></span> Sopia Ariska &middot; Mahasiswa S1 Sistem Informasi, UINSU.
+    </div>
+  </footer>
+
+  <!-- Interaksi JS 2: Tombol Kembali ke Atas (Back to Top) -->
+  <button id="backToTop" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"></path>
+    </svg>
+  </button>
+
+  <script>
+    // ==================================================
+    // 1. DATA PROJECT (disimpan dalam array of objects)
+    // ==================================================
+    const projects = [
+      {
+        title: "DANAWISE",
+        description:
+          "Sistem Informasi Pencatatan dan Pengelolaan Keuangan Pribadi untuk membantu mencatat pemasukan, pengeluaran, serta memantau kondisi keuangan secara terstruktur.",
+        tech: "Laravel · PHP · Bootstrap",
+        link: "",
+        icon: `
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+            <path d="M16 12h.01"></path>
+            <path d="M2 10h20"></path>
+          </svg>
+        `
+      },
+      {
+        title: "Web Donasi",
+        description:
+          "Website untuk penggalangan dan penyaluran donasi yang dirancang agar informasi program donasi lebih tertata, jelas, dan mudah diakses oleh pengguna.",
+        tech: "Pengembangan Web",
+        link: "",
+        icon: `
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+          </svg>
+        `
+      },
+      {
+        title: "Sistem Informasi Akademik",
+        description:
+          "Aplikasi pengelolaan data mahasiswa dan dosen yang mendukung pencatatan serta pengorganisasian informasi akademik secara rapi dan efisien.",
+        tech: "Laravel · PHP · Database",
+        link: "",
+        icon: `
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+        `
+      }
+    ];
+
+    // ==================================================
+    // 2. SATU FUNGSI renderCard UNTUK MENAMPILKAN KARTU
+    // ==================================================
+    function renderCard(project) {
+      // Jika belum ada link demo atau repository, tampilkan keterangan resmi
+      const footerContent = project.link
+        ? `<a class="btn btn-primary" href="${project.link}" target="_blank" rel="noopener">Lihat Project</a>`
+        : `
+          <span class="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            Project dalam pengembangan
+          </span>
+        `;
+
+      return `
+        <article class="project-card">
+          <div class="project-top">
+            <div class="project-icon" aria-hidden="true">${project.icon}</div>
+            <span class="project-category">${project.tech}</span>
+          </div>
+          <h3>${project.title}</h3>
+          <p>${project.description}</p>
+          <div class="project-footer">
+            ${footerContent}
+          </div>
+        </article>
+      `;
+    }
+
+    // Masukkan seluruh data dari array projects ke dalam elemen #projectList
+    const projectList = document.getElementById("projectList");
+    projectList.innerHTML = projects.map(renderCard).join("");
+
+    // ==================================================
+    // 3. INTERAKSI 1: DARK MODE (DENGAN LOCALSTORAGE)
+    // ==================================================
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+
+    const sunSvg = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+    `;
+
+    const moonSvg = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    `;
+
+    function updateThemeUI(isDark) {
+      themeIcon.innerHTML = isDark ? sunSvg : moonSvg;
+      themeLabel.textContent = isDark ? "Terang" : "Gelap";
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeToggle.setAttribute("aria-label", isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap");
+    }
+
+    // Muat preferensi tema yang tersimpan di browser
+    const savedTheme = localStorage.getItem("cv-sopia-theme");
+    if (savedTheme === "dark") {
+      document.body.classList.add("dark");
+    }
+    updateThemeUI(document.body.classList.contains("dark"));
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("dark");
+      localStorage.setItem("cv-sopia-theme", isDark ? "dark" : "light");
+      updateThemeUI(isDark);
+    });
+
+    // ==================================================
+    // 4. INTERAKSI 2: TOMBOL KEMBALI KE ATAS (BACK TO TOP)
+    // ==================================================
+    const backToTop = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 320) {
+        backToTop.classList.add("show");
+      } else {
+        backToTop.classList.remove("show");
+      }
+    });
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+
+    // Tahun otomatis pada footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
